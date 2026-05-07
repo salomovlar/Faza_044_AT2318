@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookWorld - Sehrli Kitoblar Dunyosi</title>
+    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Cinzel:wght@400;700&family=Georgia:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Sky Background -->
+    <div class="sky"></div>
+
+    <!-- Clouds -->
+    <div class="clouds">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+    </div>
+
+    <!-- Rain -->
+    <div class="rain" id="rain"></div>
+
+    <!-- Lightning -->
+    <div class="lightning" id="lightning"></div>
+
+    <!-- Header -->
+    <header>
+        <h1 class="main-title">✨ BookWorld ✨</h1>
+        <p class="subtitle fairy-text">Sehrli Kitoblar Dunyosiga Xush Kelibsiz</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Bosh Sahifa</a></li>
+            <li><a href="#books">Kitoblar</a></li>
+            <li><a href="#stats">Statistika</a></li>
+            <li><a href="#about">Biz Haqimizda</a></li>
+            <li><a href="#contact">Aloqa</a></li>
+            <li><a href="/cgi-bin/cgi_app.py" style="color: #00ff00;">📡 CGI Versiyasi</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Story Section -->
+        <section class="story-section fairy-text" id="home">
+            <h2>📖 Sirli Hikoya</h2>
+            <p>Uzoq zamonlarning birida, bulutli osmon ostida, mayin yomg'ir yog'ayotgan bir shaharda "BookWorld" nomli sehrli kitob do'koni o'z eshiklarini ochdi. Har besh daqiqada osmonda chaqmoq chaqnardi va shu paytda do'konga yangi, sehrli kitoblar kelib tushardi...</p>
+            <p>Bu yerda har bir kitob o'zining sehrli hikoyasiga ega. Kechqurun yomg'ir sharb-sharb yog'ayotganida, kitob sahifalarini ag'darish insonning ruhini ozod qiladi. Bulutlar orqali o'tib kelayotgan chaqmoq nuri kitoblarni yoritib, ularning ichidagi bilimlar porlashi...</p>
+            <p>BookWorld - bu shunchaki kitob do'koni emas, balki bilimga, sarguzashtga va sehrli olamlarga olib boruvchi darvoza. Har bir mijoz o'ziga kerakli kitobni topishi shunchaki tasodif emas, balki taqdirning o'zi...</p>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section fairy-text" id="stats">
+            <h2>📊 Sehrli Statistika</h2>
+            <div class="stats-grid">
+                {% for stat in stats %}
+                <div class="stat-card">
+                    <div class="stat-icon">{{ stat.icon }}</div>
+                    <div class="stat-number" data-target="{{ stat.value }}">0</div>
+                    <div class="stat-label">{{ stat.label }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Books Section -->
+        <section class="books-section" id="books">
+            <h2 class="fairy-text">📚 Mashhur Kitoblar</h2>
+            <div class="books-grid">
+                {% for book in books %}
+                <div class="book-card">
+                    <div class="book-cover" style="background: linear-gradient(135deg, {{ book.gradient_start }}, {{ book.gradient_end }});">{{ book.emoji }}</div>
+                    <div class="book-title">{{ book.title }}</div>
+                    <div class="book-author">{{ book.author }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="story-section fairy-text" id="about">
+            <h2>🏰 Biz Haqimizda</h2>
+            <p>BookWorld 2020-yilda tashkil etilgan bo'lib, o'z faoliyatini kichik bir kitob do'koni sifatida boshlagan. Bugungi kunda esa biz O'zbekistondagi eng yirik online kitob sotuvchilaridan biriga aylanganmiz.</p>
+            <p>Bizning missiyamiz - har bir insonning hayotiga bilim va ilhom olib kirish. Chunki bizga ko'ra, kitob o'qish nafaqat ma'lumot olish, balki ruhni boyitish jarayonidir.</p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p class="fairy-text">✨ BookWorld - Bilim Sehri Uyida ✨</p>
+        <p class="fairy-text" style="margin-top: 15px;">📧 Email: info@bookworld.uz | 📞 Tel: +998 90 123 45 67</p>
+        <p class="fairy-text" style="margin-top: 10px; font-size: 0.9em;">© 2026 BookWorld. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

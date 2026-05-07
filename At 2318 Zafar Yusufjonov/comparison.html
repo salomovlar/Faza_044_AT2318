@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookWorld - Real vs CGI</title>
+    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 3em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-family: 'Cinzel', serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .card li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            color: #2d3748;
+        }
+        .card li:last-child {
+            border-bottom: none;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+        .btn-cgi {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+        .btn-cgi:hover {
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.6);
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .icon { font-size: 1.5em; }
+        .info {
+            background: #e6fffa;
+            border-left: 4px solid #319795;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        .info h3 {
+            color: #234e52;
+            margin-bottom: 10px;
+        }
+        .info p {
+            color: #285e61;
+            line-height: 1.6;
+        }
+        @media (max-width: 768px) {
+            .comparison { grid-template-columns: 1fr; }
+            h1 { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ BookWorld ✨</h1>
+        <p class="subtitle">Real (Django) va CGI Ko'rinishlari</p>
+
+        <div class="comparison">
+            <div class="card">
+                <h2><span class="icon">🚀</span> Real Ko'rinish (Django)</h2>
+                <ul>
+                    <li>✅ Django Framework (MTV pattern)</li>
+                    <li>✅ Database: SQLite3</li>
+                    <li>✅ Dynamic content loading</li>
+                    <li>✅ Admin panel mavjud</li>
+                    <li>✅ ORM (Object-Relational Mapping)</li>
+                    <li>✅ Scalable va maintainable</li>
+                    <li>✅ Security features built-in</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">📡</span> CGI Ko'rinish</h2>
+                <ul>
+                    <li>✅ Common Gateway Interface</li>
+                    <li>✅ Static data in script</li>
+                    <li>✅ Har requestda script ishga tushadi</li>
+                    <li>✅ No framework needed</li>
+                    <li>✅ Simple va lightweight</li>
+                    <li>⚠️ No database connection</li>
+                    <li>⚠️ Performance: har safar yangidan</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <a href="http://127.0.0.1:8000/" class="btn">
+                🚀 Django Versiyasini Ochish
+            </a>
+            <a href="http://127.0.0.1:8001/cgi-bin/cgi_app.py" class="btn btn-cgi">
+                📡 CGI Versiyasini Ochish
+            </a>
+        </div>
+
+        <div class="info">
+            <h3>📖 Qanday ishga tushirish kerak?</h3>
+            <p><strong>Django (Real) uchun:</strong><br>
+            Terminalda: <code>python manage.py runserver</code><br>
+            Brauzerda: <code>http://127.0.0.1:8000/</code></p>
+            <br>
+            <p><strong>CGI uchun:</strong><br>
+            Terminalda: <code>python cgi_server.py</code><br>
+            Brauzerda: <code>http://127.0.0.1:8001/cgi-bin/cgi_app.py</code></p>
+        </div>
+    </div>
+</body>
+</html>
